@@ -47,12 +47,15 @@ def save_snapshot(path, report, source):
                VALUES (?, ?, ?) ON CONFLICT(id) DO NOTHING""",
             (key, source, canonical(report["catalog"])),
         ).rowcount
-        if inserted:
-            db.executemany(
-                "INSERT INTO results VALUES (?, ?, ?, ?, ?, ?, ?)",
-                ((key, r["line"], r["sku"], r["status"], " | ".join(r["issues"]),
-                  r["stock"], r["price"]) for r in report["rows"]),
-            )
+        # Identical inputs can have different classifications after a rule change.
+        db.executemany(
+            """INSERT INTO results VALUES (?, ?, ?, ?, ?, ?, ?)
+               ON CONFLICT(snapshot_id, line) DO UPDATE SET
+                   status = excluded.status, issues = excluded.issues
+               WHERE results.status IS NOT excluded.status OR results.issues IS NOT excluded.issues""",
+            ((key, r["line"], r["sku"], r["status"], " | ".join(r["issues"]),
+              r["stock"], r["price"]) for r in report["rows"]),
+        )
         return bool(inserted)
 
 

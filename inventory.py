@@ -12,6 +12,7 @@ COLUMNS = {
     "price": {"price", "unitprice", "priceusd", "unitpriceusd"},
 }
 MAX_VALUE = 999_999_999_999
+PRICE_REVIEW_FACTOR = 2
 
 
 def column_indices(header):
@@ -94,6 +95,16 @@ def compare(source, catalog):
     store = {item["sku"]: item for item in catalog["items"]}
     for row in rows:
         old = store.get(row["sku"])
+        if not row["issues"]:
+            price = row["price"]
+            if price == 0:
+                row["issues"].append("Zero price")
+            elif old and old["price"] > 0:
+                if price >= old["price"] * PRICE_REVIEW_FACTOR:
+                    row["issues"].append("Price increase to at least twice the catalog price")
+                elif price * PRICE_REVIEW_FACTOR <= old["price"]:
+                    row["issues"].append("Price decrease to half the catalog price or less")
+
         if row["issues"]:
             row["status"] = "flagged"
         elif old is None:

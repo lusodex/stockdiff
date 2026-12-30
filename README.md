@@ -52,6 +52,12 @@ The parser records the first physical line of each CSV record, including records
 
 A snapshot ID combines the supplier bytes and canonical catalog contents. One SQLite transaction stores the original inputs and all line results. The importer fetches and validates the entire API response before storing a snapshot or staging the report. A duplicate run can regenerate missing exports without duplicating the history.
 
+### Supplier price review
+
+Stockdiff flags zero supplier prices, including on new products. For a positive catalog price, it also flags supplier prices at least double or at most half that price. For example, a $20.00 item goes to review at $10.00 or less or $40.00 or more. A positive supplier price for a product with a zero catalog price counts as a regular change.
+
+Review these rows under **Flagged** or in `errors.csv` with the source line, submitted price and reason. Stockdiff excludes the entire row from `changes.csv` and `new.csv`, even when stock also changed. Rerunning an older import refreshes its stored classifications and exports while keeping the same snapshot ID.
+
 ## Measured run
 
 On 21 December 2026, an AMD Phenom II X4 965 desktop running Windows 10 build 19045, Python 3.12.14 and SQLite 3.53.1 processed the sample in **0.222 s** with a fresh database. Five consecutive repeats took 0.141, 0.141, 0.130, 0.136 and 0.136 seconds. The median repeat was **0.136 s**. All six runs left one snapshot and 1,000 result rows.
@@ -64,7 +70,7 @@ The CLI uses `time.perf_counter()` around input reading, the local HTTP server a
 python -m unittest discover -s tests -v
 ```
 
-The 10 Python tests cover a tiny two-page import, invalid input, duplicate quarantine, interrupted imports, deterministic reruns and the checked-in 1,000-row demo. To check the offline interface, install the optional browser test dependency with Node.js 20 or later.
+The 13 Python tests cover a tiny two-page import, invalid input, price review thresholds, duplicate quarantine, interrupted imports, deterministic reruns and the checked-in 1,000-row demo. To check the offline interface, install the optional browser test dependency with Node.js 20 or later.
 
 ```sh
 npm ci

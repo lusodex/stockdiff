@@ -29,6 +29,39 @@ def csv_rows(data):
 
 
 class ReconciliationTests(unittest.TestCase):
+    def test_supplier_price_flags_reach_only_the_errors_export(self):
+        catalog = {"items": [dict(sku="A", name="Pads", stock=4, price=2000)]}
+        for sku, price, reason in (("A", "0.00", "Zero price"),
+                                   ("B", "0", "Zero price"),
+                                   ("A", "2000.00", "Price increase"),
+                                   ("A", "0.20", "Price decrease")):
+            with self.subTest(sku=sku, price=price):
+                source = f"SKU,Name,Stock,Price\n\n{sku},Pads,4,{price}\n"
+                report = compare(source.encode(), catalog)
+                self.assertEqual(report["rows"][0]["status"], "flagged")
+                files = dict(exports(report))
+                self.assertEqual(csv_rows(files["changes.csv"]), [])
+                self.assertEqual(csv_rows(files["new.csv"]), [])
+                [error] = csv_rows(files["errors.csv"])
+                self.assertEqual((error["source_line"], error["price_received"]), ("3", price))
+                self.assertIn(reason, error["reason"])
+
+    def test_price_review_boundaries_and_zero_catalog_price(self):
+        for cents, price, status in ((2000, "9.99", "flagged"),
+                                     (2000, "10.00", "flagged"),
+                                     (2000, "10.01", "changed"),
+                                     (2000, "39.99", "changed"),
+                                     (2000, "40.00", "flagged"),
+                                     (2000, "40.01", "flagged"),
+                                     (0, "0.00", "flagged"),
+                                     (0, "1.00", "changed")):
+            with self.subTest(cents=cents, price=price):
+                catalog = {"items": [dict(sku="A", name="Pads", stock=4, price=cents)]}
+                source = f"SKU,Name,Stock,Price\nA,Pads,0,{price}\n"
+                [row] = compare(source.encode(), catalog)["rows"]
+                self.assertEqual(row["status"], status)
+                self.assertEqual(bool(row.get("soldOut")), status == "changed")
+
     def test_string_skus_and_both_sides_of_conflict(self):
         report = compare(TINY, STORE)
         rows = report["rows"]
@@ -114,6 +147,17 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(json.loads(catalog)["items"], sorted(STORE["items"], key=lambda p: p["sku"]))
         self.assertEqual(self.query("SELECT COUNT(*) FROM results"), [(5,)])
         self.assertEqual(self.query("SELECT sku FROM results WHERE line=2"), [("0007",)])
+
+    def test_reused_snapshot_refreshes_legacy_price_classification(self):
+        self.supplier.write_bytes(b"SKU,Name,Stock,Price\n0007,Pads,18,0.00\n")
+        self.execute()
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE results SET status='changed', issues=''")
+        db.close()
+        report, inserted = self.execute()
+        self.assertFalse(inserted)
+        self.assertEqual(self.query("SELECT status, issues FROM results"), [("flagged", "Zero price")])
+        self.assertEqual(report["rows"][0]["status"], "flagged")
 
     def test_new_source_or_catalog_produces_new_snapshot(self):
         self.execute()
