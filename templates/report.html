@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d27">
+  <title>Inventory report · Stockdiff</title>
+  <link rel="icon" href="assets/stockdiff.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/report.css">
+  <script src="assets/graphics.js" defer></script>
+  <script src="assets/report.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="#report"><img src="assets/stockdiff.svg" alt="">Stockdiff</a>
+      <nav aria-label="Workspace">
+        <a href="#report" data-view="report"><i data-icon="report"></i>Report</a>
+        <a href="#supplier" data-view="source"><i data-icon="database"></i>Source data</a>
+      </nav>
+      <button class="guide" data-action="guide" aria-label="How it works"><i data-icon="help"></i><span>How it works</span></button>
+      <span class="shop">
+        <svg aria-hidden="true" viewBox="0 0 32 32" class="shop-icon">
+          <circle cx="16" cy="16" r="16" fill="#edf5ed"/>
+          <path d="m3 22 9-14 4 6 3.5-5L29 23H5l7-10 2 3-3 4h3l5.5-7 4 7h2L19.5 11l-7 10h-4l5-6-1.5-2-6 9z" fill="#16312a"/>
+        </svg>Summit Cycles
+      </span>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <svg class="terrain" viewBox="0 0 960 240" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"></svg>
+      <div class="wrap heading">
+        <div>
+          <div class="title-row">
+            <h1 id="page-title">Inventory report</h1>
+            <span class="complete">Complete</span>
+          </div>
+          <div class="meta">
+            <span id="date"></span>
+            <span class="sources">
+              <a href="#supplier" id="filename"></a>
+              <i data-icon="compare"></i>
+              <a href="#catalog"><i data-icon="database"></i>Store catalog</a>
+            </span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="outline" data-action="details"><i data-icon="history"></i>Run details</button>
+          <div class="anchor">
+            <button class="primary" id="download" aria-expanded="false" aria-controls="exports">
+              <i data-icon="download"></i><span>Export CSV</span><i data-icon="down"></i>
+            </button>
+            <div class="pop" id="exports" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="wrap content">
+      <div class="panel metrics" role="group" aria-label="Filter by status"></div>
+      <section id="results" tabindex="-1" class="panel" aria-label="Comparison results">
+        <div class="toolbar">
+          <div id="file-tabs" hidden>
+            <a href="#supplier"><i data-icon="file"></i>Supplier CSV</a>
+            <a href="#catalog"><i data-icon="database"></i>Store catalog</a>
+          </div>
+          <label class="search">
+            <i data-icon="search"></i>
+            <input id="query" placeholder="Search product or SKU" type="search" autocomplete="off" aria-label="Search product or SKU">
+            <kbd>/</kbd>
+          </label>
+          <div class="tools">
+            <button data-action="sold" aria-pressed="false"><i data-icon="package-x"></i>Sold out <span id="sold-count"></span></button>
+            <div class="anchor">
+              <button id="filter" aria-expanded="false" aria-controls="filters">
+                <i data-icon="sliders"></i>Filters<i data-icon="down"></i>
+              </button>
+              <div class="pop" id="filters" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div id="applied" hidden></div>
+        <div class="table-wrap">
+          <table>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="empty" hidden>
+          <i data-icon="search"></i><h2>No matching products</h2>
+          <p>Try another product name or SKU.</p>
+          <button class="outline" data-action="reset">Clear filters</button>
+        </div>
+        <div class="paging">
+          <span role="status" aria-live="polite" id="range"></span>
+          <div id="pages"></div>
+        </div>
+      </section>
+      <footer>
+        <span><i data-icon="lock"></i> Read-only comparison</span>
+        <span>Stockdiff <b>·</b> <span id="demo-label">Sample data</span></span>
+      </footer>
+    </div>
+  </main>
+  <dialog aria-labelledby="modal-title"></dialog>
+  <noscript>Enable JavaScript to explore this offline report.</noscript>
+  <script id="snapshot" type="application/json">{{REPORT}}</script>
+</body>
+</html>

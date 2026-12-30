@@ -1,0 +1,7 @@
+{
+  "name": "stockdiff-report-tests",
+  "private": true,
+  "description": "Optional browser tests for Stockdiff",
+  "scripts": { "test": "node --test tests/report.cjs" },
+  "devDependencies": { "playwright-core": "1.62.1" }
+}

@@ -1,0 +1,16 @@
+source_line,sku,name,quantity_received,price_received,reason
+6,0042,Sport Saddle,12,59.99,Conflicting duplicate on line 18
+12,0842,Pocket Mini Pump,-3,25.00,Negative quantity
+15,0736,Flow Bottle 650 ml,18,,Missing price
+18,0042,Sport Saddle,12,64.99,Conflicting duplicate on line 6
+23,6148,Ridge Saddle 135 mm,-5,73.00,Negative quantity
+25,8622,Ridge Helmet S,30,100.99,Conflicting duplicate on line 26
+26,8622,Ridge Helmet S,30,90.99,Conflicting duplicate on line 25
+28,2595,Ridge Grips 90 mm,64,,Missing price
+42,2911,Ridge Helmet M,-3,109.99,Negative quantity
+52,6780,Ridge Brake Pads Ceramic,34,,Missing price
+55,1990,Ridge Flat Pedals L,-1,65.95,Negative quantity
+69,2306,Ridge Tire 29 × 2.2,31,50.99,Conflicting duplicate on line 70
+70,2306,Ridge Tire 29 × 2.2,31,40.99,Conflicting duplicate on line 69
+76,1227,Ridge Disc Rotor 203 mm,60,,Missing price
+79,4938,Ridge Mini Pump L,-4,26.99,Negative quantity

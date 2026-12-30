@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+index.html text eol=lf linguist-generated=true
+*.woff2 binary
+*.webp binary
+*.png binary
+*.mp4 binary

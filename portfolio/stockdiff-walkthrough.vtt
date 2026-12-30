@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.400
+The bike shop needs to check two different prices for SKU 0042.
+
+00:00:04.400 --> 00:00:08.600
+One Python command compares the supplier file with the store API.
+
+00:00:08.600 --> 00:00:12.680
+Of 1,000 rows, 35 changed, 10 are new and 15 need review.
+
+00:00:12.680 --> 00:00:16.280
+Six products sold out. Start with the disc brake pads.
+
+00:00:16.280 --> 00:00:19.520
+The store lists 18 units. The supplier now has zero.
+
+00:00:19.520 --> 00:00:26.400
+Stockdiff excludes both saddle prices from the update file.
+
+00:00:26.400 --> 00:00:29.920
+Line 18 points back to the conflicting price on line 6.
+
+00:00:29.920 --> 00:00:33.520
+Download separate CSV files for changes, new products and errors.
+
+00:00:33.520 --> 00:00:38.000
+The owner can send the supplier both line numbers and the reason for review.
