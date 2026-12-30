@@ -2,7 +2,7 @@
 
 A daily inventory report for Summit Cycles, a fictional bike shop. Python checks a supplier CSV against a read-only catalog API, stores snapshots in SQLite and produces a report the owner can inspect offline.
 
-[Watch the 38-second walkthrough](portfolio/stockdiff-walkthrough.mp4) · [Read the case study](portfolio/case-study.md)
+[Watch the 38-second walkthrough](https://lusodex.github.io/stockdiff/portfolio/stockdiff-walkthrough.mp4) · [Read the case study](portfolio/case-study.md)
 
 ![Stockdiff showing a stockout, a price drop, a restock, a new product and a rejected price](portfolio/report.png)
 
